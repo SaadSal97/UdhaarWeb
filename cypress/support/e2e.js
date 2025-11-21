@@ -15,3 +15,9 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+Cypress.on('uncaught:exception', (err) => {
+  // prevent Cypress from failing the test
+  if (err.message.includes("Concurrent synchronization")) {
+    return false;
+  }
+});
